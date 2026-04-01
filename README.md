@@ -1,74 +1,74 @@
-# SaaS Coverage Dashboard
+# SaaS Coverage Monitor
 
-**Live site → [saas-coverage-dashboard-jessica-yang.pplx.app](https://www.perplexity.ai/computer/a/saas-coverage-dashboard-jessic-CalNlwptQwWKApDLLT1E3vA)**
+Python script tracking a 6-company SaaS coverage universe I've followed since September 2025. Pulls live prices from Yahoo Finance and outputs a formatted terminal report covering live prices, fundamentals, Rule of 40, thesis tracker, and earnings calendar.
 
-An interactive, dark-mode financial dashboard tracking a 6-company SaaS coverage universe I've followed since September 2025. Built as part of an independent research project to develop a niche in enterprise SaaS investing ahead of recruiting.
+Built to develop a niche in enterprise SaaS investing ahead of hedge fund and investment banking recruiting.
+
+---
+
+## Run it
+
+```bash
+pip install requests
+python saas_coverage_monitor.py
+```
+
+No API key required. Uses Yahoo Finance (free).
 
 ---
 
 ## Coverage Universe
 
-| Ticker | Company | View | LTM Rev | Rev Growth | NRR |
-|--------|---------|------|---------|------------|-----|
-| HUBS | HubSpot | BUY | $3.13B | 19% | 105% |
-| CRM | Salesforce | HOLD | $37.9B | 9% | 110% |
-| NOW | ServiceNow | BUY | $10.98B | 22% | 99% renewal |
-| DDOG | Datadog | BUY | $2.68B | 26% | 120% |
-| SNOW | Snowflake | WATCH | $3.44B | 29% | 131% |
-| ADBE | Adobe | HOLD | $23.77B | 11% | 110%+ |
+| Ticker | Company | View | LTM Rev | Growth | NRR | FCF Margin | EV/NTM Rev |
+|--------|---------|------|---------|--------|-----|------------|------------|
+| HUBS | HubSpot | **BUY** | $3.13B | 19% | 105% | 19% | 9.0x |
+| CRM | Salesforce | HOLD | $37.9B | 9% | 110% | 33% | 6.5x |
+| NOW | ServiceNow | **BUY** | $10.98B | 22% | 99% | 30% | 13.0x |
+| DDOG | Datadog | **BUY** | $2.68B | 26% | 120% | 23% | 13.0x |
+| SNOW | Snowflake | WATCH | $3.44B | 29% | 131% | 29% | 12.0x |
+| ADBE | Adobe | HOLD | $23.77B | 11% | 110%+ | 43% | 6.5x |
 
-All metrics as of Q4 2025 / FY2025 earnings releases.
-
----
-
-## What's Inside
-
-### Dashboard Sections
-- **Overview** — KPI cards (universe averages, next earnings), company cards with BUY/HOLD/WATCH filter
-- **Key Metrics** — Sortable comparison table across 8 metrics (LTM revenue, growth, NRR, gross margin, FCF margin, EV/NTM Rev, conviction)
-- **Visual Analysis** — 4 Chart.js charts: Revenue Growth, NRR comparison, Rule of 40 (FCF + Growth), EV/NTM Rev valuation
-- **Thesis Tracker** — Per-company thesis with confirm ✓ / risk ✕ / watch → signal annotations, updated quarterly
-
-### Design
-- Dark-first, slate-navy palette with teal accent — finance terminal aesthetic
-- DM Sans + DM Mono (numbers always monospace + tabular-nums)
-- Responsive — full sidebar nav on desktop, hamburger menu on mobile
-- Light/dark mode toggle
+Fundamentals as of Q4 2025 / FY2025 earnings releases. Updated each quarter.
 
 ---
 
-## Files
+## What the script outputs
 
 ```
-saas-dashboard/
-├── index.html       # Dashboard structure + Chart.js CDN
-├── style.css        # Design tokens, layout, components, dark/light mode
-├── data.js          # 6-company data objects, thesis text, chart colors
-└── app.js           # Chart.js rendering, table sort, filter buttons, animations
+══════════════════════════════════════════════════════════════════════════════
+JESSICA YANG — SAAS COVERAGE MONITOR
+6-Company Universe: HUBS · CRM · NOW · DDOG · SNOW · ADBE
+══════════════════════════════════════════════════════════════════════════════
+
+── LIVE PRICE SNAPSHOT
+  TICKER  NAME           PRICE     DAY CHG       52W RANGE     FROM HIGH  VIEW
+  HUBS    HubSpot        $242.79   ▲ +1.98%      $207–$683       -64.4%   BUY
+  CRM     Salesforce     $186.24   ▲ +2.35%      $175–$296       -37.1%   HOLD
+  ...
+
+── FUNDAMENTALS  (Q4 2025 / FY2025 earnings)
+── UNIVERSE AVERAGES
+── THESIS TRACKER  (bull / bear / watch per company)
+── EARNINGS CALENDAR  (Q1 2026 season)
+── TALKING POINTS  (for networking calls that week)
 ```
 
-Static site — no backend, no build step. Open `index.html` directly or deploy to any static host.
+Also auto-saves a timestamped `.txt` file.
 
 ---
 
-## Related Projects
+## Updating after earnings
 
-- [`market_macro_monitor.py`](../market_macro_monitor.py) — Weekly Python script that pulls live equity prices, Treasury rates (FRED), and SaaS valuation context. Run every Sunday before the week starts.
-- [`saas_sec_monitor.py`](../saas_sec_monitor.py) — SEC EDGAR filing monitor for the coverage universe. Alerts on new 8-K, 10-Q, and 10-K filings.
-- [`Jessica_Yang_State_of_SaaS_Note.docx`](../Jessica_Yang_State_of_SaaS_Note.docx) — Full sector note with AI monetization analysis, NRR divergence, and platform consolidation thesis.
+Fundamentals are hardcoded at the top of the file in the `COVERAGE` list. After each earnings release, update the relevant company's `ltm_rev`, `rev_growth`, `nrr`, `fcf_margin`, `ev_ntm_rev`, `thesis`, `bull`, `bear`, and `watch` fields.
 
 ---
 
-## Thesis Context
+## Related
 
-The Q1 2026 earnings season (Apr–May 2026) is the first real test of whether AI monetization claims from these companies hold up in reported numbers. Key questions I'm tracking:
-
-1. **ServiceNow (Apr 23)** — Does Now Assist ACV growth sustain 150%+ QoQ?
-2. **HubSpot (May 6–8)** — Does RPO guidance inflect as usage-based pricing ramps?
-3. **Datadog (May 7–9)** — Does AI Observability product show up in NRR?
-4. **Snowflake** — Does Cortex AI retention offset Iceberg interoperability risk?
+- [`market_macro_monitor.py`](../market_macro_monitor.py) — Companion script for weekly macro context: S&P/Nasdaq/VIX, Treasury rates, yield curve interpretation, FOMC calendar
+- [`saas_sec_monitor.py`](../saas_sec_monitor.py) — SEC EDGAR filing monitor, alerts on new 8-K/10-Q/10-K filings from the coverage universe
 
 ---
 
-*Jessica Yang · University of Florida, B.S. Statistics · Class of 2029*  
+*Jessica Yang · University of Florida, B.S. Statistics · Class of 2029*
 *[linkedin.com/in/jessica-l-yang](https://www.linkedin.com/in/jessica-l-yang/)*
